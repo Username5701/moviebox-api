@@ -443,6 +443,17 @@ def download(subject_id: str, se: int = 0, ep: int = 0):
     return link
 
 
+@app.get("/api/captions")
+def api_captions(subject_id: str, detail_path: Optional[str] = None,
+                 stream_id: Optional[str] = None, format_type: Optional[str] = None,
+                 season: int = 0, episode: int = 0):
+    """All subtitles for a movie or episode (query-param style endpoint used by the bot)."""
+    subs = engine.captions(subject_id, stream_id, season, episode)
+    return {"success": True, "subject_id": subject_id, "detail_path": detail_path,
+            "stream_id": stream_id, "format_type": format_type,
+            "total": len(subs), "captions": subs}
+
+
 @app.get("/captions/{subject_id}")
 def captions(subject_id: str, se: int = 0, ep: int = 0, stream_id: Optional[str] = None):
     """All subtitles for a movie or episode."""
