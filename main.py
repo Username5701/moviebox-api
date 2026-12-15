@@ -4,7 +4,7 @@ Reverse-engineered upstream endpoints:
   - Web BFF : https://h5-api.aoneroom.com/wefeed-h5api-bff  (no auth: home, filter, suggest, related)
   - Mobile  : https://api3.aoneroom.com/wefeed-mobile-bff   (signed requests + guest JWT: search, detail, episodes, streams, captions)
 """
-import base64, hashlib, hmac, json, re, secrets, time
+import base64, hashlib, hmac, json, os, re, secrets, time
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlsplit
 
@@ -452,4 +452,4 @@ def captions(subject_id: str, se: int = 0, ep: int = 0, stream_id: Optional[str]
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8200)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8200)))
